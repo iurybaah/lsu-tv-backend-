@@ -576,6 +576,11 @@ app.use('/videos', publicCors, express.static(UPLOADS_DIR, {
   maxAge: '1d',
 }));
 
+// Rota raiz para health check automático do Render / nuvem
+app.get('/', publicCors, (_req, res) => {
+  res.status(200).json({ ok: true, channel: 'LSU TV', status: 'online' });
+});
+
 // Saúde da emissora (útil para UptimeRobot / cron-job.org manter 24/7 grátis)
 app.get('/api/health', publicCors, (_req, res) => {
   res.json({ ok: true, channel: 'LSU TV', timestamp: Date.now() });
