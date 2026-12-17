@@ -622,7 +622,7 @@ app.get('/api/tv/now', publicCors, (_req, res) => {
 });
 
 // Status de configuração da senha administrativa (não expõe segredos)
-app.options('/api/admin/*', adminCors);
+app.use('/api/admin', adminCors);
 
 app.get('/api/admin/status', adminCors, (_req, res) => {
   const mode = getAdminAuthMode();
@@ -836,13 +836,24 @@ app.use((err, _req, res, _next) => {
   return res.status(400).json({ error: err.message || 'Erro na requisição.' });
 });
 
-await initBroadcastEngine();
+async function startServer() {
+  try {
+    await initBroadcastEngine();
+  } catch (err) {
+    console.error('Aviso na inicialização do catálogo:', err);
+  }
 
-// Mantém a programação avançando continuamente 24/7 mesmo sem espectadores
-setInterval(() => {
-  advanceBroadcastClock(Date.now());
-}, 5000);
+  // Mantém a programação avançando continuamente 24/7 mesmo sem espectadores
+  setInterval(() => {
+    advanceBroadcastClock(Date.now());
+  }, 5000);
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`📺 Servidor LSU TV 24/7 rodando na porta ${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`📺 Servidor LSU TV 24/7 rodando na porta ${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Erro fatal ao iniciar servidor:', err);
+  process.exit(1);
 });
