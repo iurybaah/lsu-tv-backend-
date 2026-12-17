@@ -1,0 +1,17 @@
+{
+  "name": "lsu-tv-backend",
+  "version": "1.0.0",
+  "description": "Backend 24/7 para LSU TV Ao Vivo com Express, CORS, Multer e persistência gratuita.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "multer": "^2.0.0"
+  }
+}
